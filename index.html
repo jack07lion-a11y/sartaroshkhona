@@ -89,6 +89,27 @@ label.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13p
 #plot{position:absolute;inset:0;touch-action:none;overflow:hidden;background:#e9e4d8}#plot svg.bg{position:absolute;inset:0;width:100%;height:100%}#plot .mk{position:absolute;translate:-50% -24px}
 .note{position:absolute;z-index:4;left:12px;right:70px;top:calc(185px + env(safe-area-inset-top));background:#fffdf8f2;border:1.5px solid var(--wine);border-radius:15px;padding:9px 12px;font-size:12px;font-weight:600;line-height:1.45}
 .maplibregl-ctrl-bottom-right{bottom:96px}
+
+.navfab{top:auto;bottom:auto;top:calc(150px + env(safe-area-inset-top));animation:pop .45s var(--sp)}
+.island,.dock,.navfab{transition:transform .62s var(--sp),opacity .3s ease,visibility 0s}
+.clean .island,.clean .dock,.clean .navfab{opacity:0;visibility:hidden;pointer-events:none;transition:transform .55s cubic-bezier(.32,.72,0,1),opacity .45s ease,visibility 0s .55s}
+.clean .island{transform:translateY(calc(-100% - 70px)) scale(.94)}
+.clean .dock{transform:translateY(calc(100% + 40px)) scale(.94)}
+.clean .navfab{transform:translateX(90px)}
+.btn.gold{background:linear-gradient(135deg,#f3dc9b,var(--gold));border-color:var(--ink)}
+.me.go{width:26px;height:26px;background:#2355d6;border-width:5px;animation:ping 1.7s ease-out infinite}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.type{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:700;line-height:1.25;transition:transform .3s var(--sp)}
+.type:active{transform:scale(.93)}
+.sw{display:block;width:100%;aspect-ratio:1;border-radius:18px;border:2px solid #0b0e1533}
+.type.on .sw{border:3px solid var(--navy2);box-shadow:0 0 0 3px var(--gold)}
+.sw.std{background:linear-gradient(35deg,transparent 44%,#13244a 45% 47%,#f3d99a 48% 55%,#13244a 56% 58%,transparent 59%),linear-gradient(120deg,transparent 62%,#fff 63% 70%,transparent 71%),radial-gradient(circle at 22% 25%,#c4dbb2 0 22%,transparent 23%),#ece6d8}
+.sw.sat{background:linear-gradient(35deg,transparent 46%,#e8d7a0aa 47% 52%,transparent 53%),radial-gradient(circle at 25% 30%,#2f4a2c 0 20%,transparent 34%),radial-gradient(circle at 72% 68%,#7d6a55 0 18%,transparent 33%),radial-gradient(circle at 75% 22%,#8c8f93 0 12%,transparent 26%),#3f4c3a}
+.sw.nat{background:repeating-radial-gradient(circle at 25% 80%,transparent 0 8px,#a8743c55 9px 10px),radial-gradient(circle at 75% 25%,#a9c98f 0 30%,transparent 55%),linear-gradient(150deg,transparent 60%,#86b4da 61% 69%,transparent 70%),#e3e8cf}
+.dock .btn{padding:0 10px;font-size:14px;line-height:1.2;text-align:center;white-space:nowrap}
+.maplibregl-ctrl-bottom-right{bottom:calc(var(--att,6px) + env(safe-area-inset-bottom));right:auto;left:0;z-index:4;transition:bottom .5s cubic-bezier(.32,.72,0,1)}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl{float:left;margin:0 0 6px 6px;font-size:10px}
+.clean .maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom)}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 .ic{width:54px;height:54px;border:0;box-shadow:0 5px 14px #0006}.ic img{width:100%;height:100%;border-radius:50%;pointer-events:none}.mk .nm{margin-top:4px}#plot .mk{translate:-50% -27px}
 </style>
@@ -115,19 +136,19 @@ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',nav:'<path d="M3 
 heart:'<path d="M12 20S3 15 3 8.500C3 4 9 3 12 7c3-4 9-3 9 1.500C21 15 12 20 12 20z"/>',
 map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>',plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
 gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
-user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',loc:'<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+layers:'<path d="M12 3 3 8l9 5 9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',loc:'<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
 star:'<path d="m12 3 2.800 5.800 6.200.9-4.500 4.400 1.1 6.200L12 17.400l-5.600 2.900 1.1-6.200L3 9.700l6.200-.9z"/>'};
 const I=(n,c="i")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 
 const L={
 tg:{brand:"Сартарошхонаҳои Душанбе",sub:"Харитаи шаҳр",search:"Ҷустуҷӯи сартарошхона",all:"Ҳама",open:"Ҳозир боз",near:"Наздиктарин",fav:"Дӯстдошта",list:"Сартарошхонаҳо",none:"Чизе ёфт нашуд",isopen:"Боз аст",shut:"Баста аст",nohours:"Вақт номаълум",route:"Роҳнамо",call:"Занг задан",copy:"Нусха",copied:"Нусха шуд",prices:"Нархҳо",photos:"Аксҳо",reviews:"Фикрҳо",adult:"Барои калонсолон",student:"Барои донишҷӯён",wedding:"Ороиши тӯёна",beard:"Ислоҳи риш",som:"сомонӣ",noprice:"нишон дода нашудааст",nophone:"Рақам нишон дода нашудааст",illus:"Расми ороишӣ, акси аслии сартарошхона нест",gmap:"Дар Google Maps",amap:"Дар Apple Maps",rate:"Баҳо додан",norev:"Ҳанӯз фикре нест",map:"Харита",add:"Илова",profile:"Ҳисоб",settings:"Танзимот",
-car:"Бо мошин",walk:"Пиёда",arrived:"Ман расидам",cancel:"Бекор кардан",loading:"Роҳ ҳисоб мешавад…",km:"км",m:"м",min:"дақиқа",from:"Ҷойи шумо муайян нашуд. Нуқтаи оғозро дар харита пахш кунед.",noroute:"Роҳ ҳисоб нашуд. Интернетро санҷед ё харитаи берунаро кушоед.",retry:"Аз нав",steps:"Қадамҳои роҳ",hidesteps:"Пӯшидани қадамҳо",near_arr:"Шумо расидед",
+car:"Бо мошин",mt:"Намуди харита",m_std:"Харитаи одӣ",m_sat:"Харитаи моҳворӣ",m_nat:"Харитаи табиӣ",play:"Тамошои роҳ",stop:"Қатъ кардан",mine_c:"Ба ҷойи ман",close:"Пӯшидан",walk:"Пиёда",arrived:"Ман расидам",cancel:"Бекор кардан",loading:"Роҳ ҳисоб мешавад…",km:"км",m:"м",min:"дақиқа",from:"Ҷойи шумо муайян нашуд. Нуқтаи оғозро дар харита пахш кунед.",noroute:"Роҳ ҳисоб нашуд. Интернетро санҷед ё харитаи берунаро кушоед.",retry:"Аз нав",steps:"Қадамҳои роҳ",hidesteps:"Пӯшидани қадамҳо",near_arr:"Шумо расидед",
 how:"Мӯйгирӣ чӣ хел гузашт?",q1:"Натиҷа писанд омад?",q2:"Нарх чӣ хел буд?",q3:"Чӣ қадар интизор шудед?",q4:"Боз меравед?",yes:"Ҳа",mid:"Миёна",no:"Не",cheap:"Арзон",fair:"Муносиб",dear:"Қимат",zero:"Ҳеҷ",little:"Кам",long:"Бисёр",maybe:"Шояд",opinion:"Фикри шумо (ихтиёрӣ)",send:"Фиристодан",needstar:"Аввал ситораҳоро интихоб кунед",thanks:"Ташаккур!",saved:"Маълумот дар ҳамин дастгоҳ сабт шуд.",good:"Хуб",
 addt:"Сартарошхонаи худро илова кунед",name:"Номи сартарошхона",phone:"Рақами телефон",addr:"Суроға",about:"Таҷриба ва маҳорат",opens:"Оғози кор",closes:"Анҷоми кор",opt:"ихтиёрӣ",addph:"Аксҳо (то 4 дона)",pick:"Ҷойро дар харита интихоб кунед",picked:"Ҷой интихоб шуд",pickhint:"Харитаро ҳаракат диҳед, то нишона дар болои сартарошхонаи шумо истад.",picktap:"Ҷойи сартарошхонаро пахш кунед.",confirm:"Тасдиқ",reg:"Номнавис шудан",e_name:"Номи сартарошхонаро нависед",e_phone:"Рақамро пурра нависед: +992 ва 9 рақам",e_loc:"Ҷойро дар харита интихоб кунед",added:"Сартарошхонаи шумо ба харита илова шуд",mine:"Сартарошхонаи шумо",del:"Нест кардан",delq:"Ин сартарошхона нест карда шавад?",wipe:"Тоза кардани ҳамаи маълумоти ман",wipeq:"Ҳисоб, фикрҳо ва сартарошхонаҳои иловакардаи шумо аз ин дастгоҳ нест мешаванд.",
 signup:"Ҳисоб кушодан",uname:"Номи шумо",create:"Ворид шудан",google:"Бо Google (пас аз пайваст кардани сервер)",logout:"Баромадан",e_uname:"Номи худро нависед",myrev:"Фикрҳои шумо",myfav:"Дӯстдошта",lang:"Забон",aboutapp:"Дар бораи сайт",abouttx:"Нусхаи аввалини санҷишӣ (MVP). Ҳисоб, фикрҳо ва сартарошхонаҳои нав танҳо дар ҳамин дастгоҳ нигоҳ дошта мешаванд.",src:"Суроға, рақам ва вақти корро аз Google Maps санҷидаем (3 декабри 2026). Пеш аз рафтан занг занед.",
 offline:"Дар ин намоиш харитаи кӯчаҳо бор намешавад. Нишонаҳо аз рӯи координатаҳои воқеӣ гузошта шудаанд.",loc:"Ҷойи ман",nogeo:"Ҷойгиршавӣ дастрас нест",extroute:"Роҳ дар ин намоиш ҳисоб намешавад. Онро дар харитаи берунӣ кушоед.",straight:"Масофаи рост"},
 ru:{brand:"Барбершопы Душанбе",sub:"Карта города",search:"Поиск барбершопа",all:"Все",open:"Открыто сейчас",near:"Ближайшие",fav:"Избранные",list:"Барбершопы",none:"Ничего не найдено",isopen:"Открыто",shut:"Закрыто",nohours:"Часы неизвестны",route:"Маршрут",call:"Позвонить",copy:"Копировать",copied:"Скопировано",prices:"Цены",photos:"Фото",reviews:"Отзывы",adult:"Взрослая стрижка",student:"Для студентов",wedding:"Свадебный образ",beard:"Борода",som:"сомони",noprice:"не указана",nophone:"Номер не указан",illus:"Декоративный рисунок, не фото заведения",gmap:"В Google Maps",amap:"В Apple Maps",rate:"Оценить",norev:"Отзывов пока нет",map:"Карта",add:"Добавить",profile:"Профиль",settings:"Настройки",
-car:"На машине",walk:"Пешком",arrived:"Я на месте",cancel:"Отмена",loading:"Строим маршрут…",km:"км",m:"м",min:"мин",from:"Местоположение не определено. Нажмите на карте точку старта.",noroute:"Маршрут не построен. Проверьте интернет или откройте внешнюю карту.",retry:"Повторить",steps:"Шаги маршрута",hidesteps:"Скрыть шаги",near_arr:"Вы на месте",
+car:"На машине",mt:"Тип карты",m_std:"Обычная карта",m_sat:"Спутниковая карта",m_nat:"Природная карта",play:"Просмотр пути",stop:"Остановить",mine_c:"Ко мне",close:"Закрыть",walk:"Пешком",arrived:"Я на месте",cancel:"Отмена",loading:"Строим маршрут…",km:"км",m:"м",min:"мин",from:"Местоположение не определено. Нажмите на карте точку старта.",noroute:"Маршрут не построен. Проверьте интернет или откройте внешнюю карту.",retry:"Повторить",steps:"Шаги маршрута",hidesteps:"Скрыть шаги",near_arr:"Вы на месте",
 how:"Как прошла стрижка?",q1:"Понравился результат?",q2:"Как цена?",q3:"Долго ждали?",q4:"Пойдёте ещё?",yes:"Да",mid:"Средне",no:"Нет",cheap:"Дёшево",fair:"Нормально",dear:"Дорого",zero:"Нет",little:"Немного",long:"Долго",maybe:"Может быть",opinion:"Ваш отзыв (по желанию)",send:"Отправить",needstar:"Сначала выберите звёзды",thanks:"Спасибо!",saved:"Сохранено на этом устройстве.",good:"Хорошо",
 addt:"Добавьте свой барбершоп",name:"Название",phone:"Телефон",addr:"Адрес",about:"Опыт и навыки",opens:"Открытие",closes:"Закрытие",opt:"по желанию",addph:"Фото (до 4)",pick:"Выбрать место на карте",picked:"Место выбрано",pickhint:"Двигайте карту, пока метка не встанет на ваш барбершоп.",picktap:"Нажмите на место барбершопа.",confirm:"Подтвердить",reg:"Зарегистрироваться",e_name:"Введите название",e_phone:"Введите номер полностью: +992 и 9 цифр",e_loc:"Выберите место на карте",added:"Ваш барбершоп добавлен на карту",mine:"Ваш барбершоп",del:"Удалить",delq:"Удалить этот барбершоп?",wipe:"Стереть все мои данные",wipeq:"Профиль, отзывы и добавленные вами барбершопы будут удалены с этого устройства.",
 signup:"Создать профиль",uname:"Ваше имя",create:"Войти",google:"Через Google (после подключения сервера)",logout:"Выйти",e_uname:"Введите имя",myrev:"Ваши отзывы",myfav:"Избранные",lang:"Язык",aboutapp:"О сайте",abouttx:"Первая пробная версия (MVP). Профиль, отзывы и новые барбершопы хранятся только на этом устройстве.",src:"Адреса, номера и часы проверены по Google Maps (3 декабря 2026). Перед визитом позвоните.",
@@ -148,11 +169,16 @@ S("h805","The Barber House 805","кӯчаи Садриддин Айнӣ, 53","у
 S("as","AS Barbershop","кӯчаи Фотеҳ Ниёзӣ","ул. Фотех Ниёзи","","","21:00",38.580945,68.793355,"#b0486f","#3d0f24","razor","AS")];
 /* Барои расмҳои ChatGPT: PHOTOS.level=["data:image/jpeg;base64,..."] */
 const PHOTOS={};
-const SET={1:["level","level2","level3"]};
-for(const[n,ids]of Object.entries(SET))for(const id of ids)PHOTOS[id]=[1,2,3,4].map(k=>`img/${n}-${k}.webp`);
+/* Расмҳои ороишӣ: «1-2» = маҷмӯаи 1, расми 2. Аввалин расм муқоваи сартарошхона аст */
+const SET={level:"1-1 1-2 1-3 1-4",level2:"1-4 1-1 1-2 1-3",level3:"1-2 1-1 1-3 1-4",
+barbar:"2-1 2-2 2-3 2-4",aristocrat:"3-1 3-2 3-3 3-4",tafo:"1-3 2-2 3-1 2-4",muhammad:"2-4 2-1 1-3 2-2",
+tandis:"3-2 3-1 1-4 3-3",sayos:"3-4 1-1 2-3 1-2",h805:"2-2 1-1 3-3 2-1",as:"3-3 3-2 2-1 3-4"};
+for(const[id,v]of Object.entries(SET))PHOTOS[id]=v.split(" ").map(k=>`img/${k}.webp`);
+/* Барои сартарошхонаҳои нав, ки акс надоранд */
+const spare=s=>{const n=1+[...s.id].reduce((a,c)=>a+c.charCodeAt(0),0)%3;return[1,2,3,4].map(k=>`img/${n}-${k}.webp`)};
 
 const KEY="sartarosh.v1";
-let D={lang:"tg",user:null,mine:[],rev:{},fav:[]};
+let D={lang:"tg",map:"std",user:null,mine:[],rev:{},fav:[]};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v)D={...D,...v}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch(e){return false}};
 const T=k=>L[D.lang][k]??k;
@@ -175,6 +201,7 @@ const score=id=>{const r=D.rev[id]||[];return r.length?`★ ${(r.reduce((a,x)=>a
 
 /* Расмҳои ороишӣ */
 function art(s,k=0){
+ if(!PHOTOS[s.id]&&s.mine)PHOTOS[s.id]=spare(s);
  if(PHOTOS[s.id]?.[k])return `<img src="${PHOTOS[s.id][k]}" alt="${esc(s.name)}">`;
  let h=0;for(const c of s.id)h=(h*31+c.charCodeAt(0))%997;h+=k*137;
  const [a,b]=s.c,wall=[b,"#13244a","#171a22","#2a2320"][k%4],g="g"+s.id+k;
@@ -198,12 +225,22 @@ const pics=s=>s.photos?.length?s.photos.map(p=>`<img src="${p}" alt="${esc(s.nam
 /* Харита */
 let map=null,markers=[],meMark=null,plot=null,watch=null;
 const CENTER=[68.7905,38.5700];
-function style(){const nm=D.lang==="ru"?["coalesce",["get","name:ru"],["get","name"]]:["coalesce",["get","name:tg"],["get","name"]];
+const GLYPHS="https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
+function style(){
+ if(D.map==="nat")return{version:8,glyphs:GLYPHS,sources:{n:{type:"raster",tiles:["a","b","c"].map(x=>`https://${x}.tile.opentopomap.org/{z}/{x}/{y}.png`),tileSize:256,maxzoom:17,attribution:"© OpenStreetMap, SRTM · © OpenTopoMap (CC-BY-SA)"}},layers:[{id:"bg",type:"background",paint:{"background-color":"#dfe6d2"}},{id:"nat",type:"raster",source:"n"}]};
+ const v=vstyle();if(D.map!=="sat")return v;
+ v.sources.s={type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:18,attribution:"Imagery © Esri, Maxar, Earthstar Geographics"};
+ const keep=v.layers.filter(l=>l.type==="symbol");
+ for(const l of keep)l.paint={"text-color":"#fff","text-halo-color":"#000c","text-halo-width":1.5};
+ v.layers=[{id:"bg",type:"background",paint:{"background-color":"#17202b"}},{id:"sat",type:"raster",source:"s"},
+  {id:"sr",type:"line",source:"o","source-layer":"transportation",filter:["match",["get","class"],["secondary","primary","trunk","motorway"],true,false],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffe29a","line-opacity":.5,"line-width":["interpolate",["exponential",1.5],["zoom"],10,1,14,3,18,14]}},...keep];
+ return v}
+function vstyle(){const nm=D.lang==="ru"?["coalesce",["get","name:ru"],["get","name"]]:["coalesce",["get","name:tg"],["get","name"]];
  const f=(id,type,sl,paint,extra={})=>({id,type,source:"o","source-layer":sl,paint,...extra});
  const cls=(...c)=>["match",["get","class"],c,true,false];
  const txt=(c,h="#f6f1e6")=>({"text-color":c,"text-halo-color":h,"text-halo-width":1.4});
  const road=(id,classes,color,w,extra={})=>f(id,"line","transportation",{"line-color":color,"line-width":["interpolate",["exponential",1.5],["zoom"],10,w*.2,14,w,18,w*6]},{filter:cls(...classes),layout:{"line-cap":"round","line-join":"round"},...extra});
- return{version:8,glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",sources:{o:{type:"vector",url:"https://tiles.openfreemap.org/planet"}},layers:[
+ return{version:8,glyphs:GLYPHS,sources:{o:{type:"vector",url:"https://tiles.openfreemap.org/planet"}},layers:[
  {id:"bg",type:"background",paint:{"background-color":"#ece6d8"}},
  f("wood","fill","landcover",{"fill-color":"#cbdcb8"},{filter:cls("wood","grass")}),
  f("park","fill","park",{"fill-color":"#c4dbb2"}),
@@ -227,7 +264,7 @@ async function initMap(){
  if(ok)try{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);const r=await fetch("https://tiles.openfreemap.org/planet",{signal:c.signal});clearTimeout(t);ok=r.ok}catch(e){ok=false}
  if(ok)try{map=new maplibregl.Map({container:"map",style:style(),center:CENTER,zoom:13.1,minZoom:10,maxBounds:[[68.55,38.40],[69.05,38.72]],attributionControl:false,dragRotate:false});
   map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
-  map.on("zoom",far);map.on("click",e=>tapMap(e.lngLat.lat,e.lngLat.lng));map.on("styledata",drawRoute)}catch(e){map=null}
+  map.on("zoom",far);map.on("click",e=>tapMap(e.lngLat.lat,e.lngLat.lng));map.on("styledata",drawRoute);map.on("idle",drawRoute);watchTouch()}catch(e){map=null}
  if(!map)initPlot();
  drawMarkers();render();
 }
@@ -256,21 +293,21 @@ const center=()=>map?{lat:map.getCenter().lat,lon:map.getCenter().lng}:{lat:plot
 function drawMarkers(){if(!map&&!plot)return;for(const m of markers)m.mk?m.mk.remove():m.el.remove();markers=[];
  const list=V.view==="route"?[by(V.id)].filter(Boolean):visible();
  list.forEach((s,i)=>{const el=document.createElement("button");el.className="mk"+(s.id===V.id?" sel":"");el.setAttribute("aria-label",s.name);el.innerHTML=icon(s)+`<span class="nm">${esc(s.name.replace(/ ?Barbershop ?/,""))||esc(s.name)}</span>`;
-  el.firstChild.style.animationDelay=-(i*.37)+"s";el.onclick=e=>{e.stopPropagation();if(V.view==="map")openShop(s.id)};
+  el.firstChild.style.animationDelay=-(i*.37)+"s";el.onclick=e=>{e.stopPropagation();if(V.view==="map")openShop(s.id);else if(V.view==="route")wake()};
   const m={el,id:s.id,lat:s.lat,lon:s.lon};if(map)m.mk=new maplibregl.Marker({element:el,anchor:"top",offset:[0,-27]}).setLngLat([s.lon,s.lat]).addTo(map);else plot.el.appendChild(el);markers.push(m)});
  if(map)far();else place()}
-function fly(lat,lon,z=15.6,up=.22){if(map)map.flyTo({center:[lon,lat],zoom:z,offset:[0,-innerHeight*up],duration:1100});else if(plot){plot.z=Math.max(plot.z,2.6);plot.lat=lat-innerHeight*up/scale();plot.lon=lon;place()}}
+function fly(lat,lon,z=15.6,up=.22){if(map)map.flyTo({center:[lon,lat],zoom:z,bearing:0,pitch:0,offset:[0,-innerHeight*up],duration:1100});else if(plot){plot.z=Math.max(plot.z,2.6);plot.lat=lat-innerHeight*up/scale();plot.lon=lon;place()}}
 function showMe(){if(!V.me)return;if(!meMark){meMark=document.createElement("div");meMark.className="me";if(map)meMark._m=new maplibregl.Marker({element:meMark}).setLngLat([V.me.lon,V.me.lat]).addTo(map);else{meMark.style.position="absolute";plot.el.appendChild(meMark)}}
  if(meMark._m)meMark._m.setLngLat([V.me.lon,V.me.lat]);else place()}
 function locate(then){if(!navigator.geolocation){then(false);return}
- navigator.geolocation.getCurrentPosition(p=>{const m={lat:p.coords.latitude,lon:p.coords.longitude};if(dist(m,{lat:38.57,lon:68.78})>40000){then(false);return}V.me=m;showMe();then(true)},()=>then(false),{enableHighAccuracy:true,timeout:8000})}
+ navigator.geolocation.getCurrentPosition(p=>{const m={lat:p.coords.latitude,lon:p.coords.longitude};if(dist(m,{lat:38.57,lon:68.78})>40000){then(false);return}V.me=m;V.gps=true;showMe();then(true)},()=>then(false),{enableHighAccuracy:true,timeout:8000})}
 
 /* Роҳнамо */
 const ext=s=>`<div class="two"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}&travelmode=${V.mode==="car"?"driving":"walking"}">${T("gmap")}</a><a class="btn" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=${s.lat},${s.lon}&dirflg=${V.mode==="car"?"d":"w"}">${T("amap")}</a></div>`;
 function startRoute(){V.view="route";V.route=null;V.steps=false;drawMarkers();render();
  if(!map){locate(()=>{if(V.view==="route")render()});return}
- if(V.me)return calc();V.route={state:"loading"};render();locate(ok=>{if(V.view!=="route")return;if(ok){calc();follow()}else{V.route={state:"pick"};render()}})}
-function follow(){stopFollow();if(!navigator.geolocation)return;watch=navigator.geolocation.watchPosition(p=>{V.me={lat:p.coords.latitude,lon:p.coords.longitude};showMe();const s=by(V.id);if(V.view==="route"&&s&&dist(V.me,s)<35&&!V.near){V.near=true;toast(T("near_arr"))}},()=>{},{enableHighAccuracy:true})}
+ if(V.me){if(V.gps)follow();return calc()}V.route={state:"loading"};render();locate(ok=>{if(V.view!=="route")return;if(ok){calc();follow()}else{V.route={state:"pick"};render()}})}
+function follow(){stopFollow();if(!navigator.geolocation)return;watch=navigator.geolocation.watchPosition(p=>{const m={lat:p.coords.latitude,lon:p.coords.longitude};if(dist(m,{lat:38.57,lon:68.78})>40000)return;V.me=m;V.gps=true;showMe();const s=by(V.id);if(V.view!=="route"||!s)return;if(!sim){progress(V.me);if(clean()&&!V.free&&!V.hold)camera(V.me,V.head,700)}if(dist(V.me,s)<35&&!V.near){V.near=true;wake();toast(T("near_arr"))}},()=>{},{enableHighAccuracy:true})}
 function stopFollow(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null}
 let seq=0;
 async function calc(){const s=by(V.id),n=++seq;V.route={state:"loading"};clearRoute();render();
@@ -278,19 +315,62 @@ async function calc(){const s=by(V.id),n=++seq;V.route={state:"loading"};clearRo
   const u=`https://routing.openstreetmap.de/routed-${V.mode==="car"?"car":"foot"}/route/v1/driving/${V.me.lon},${V.me.lat};${s.lon},${s.lat}?overview=full&geometries=geojson&steps=true`;
   const j=await(await fetch(u,{signal:c.signal})).json();clearTimeout(t);if(n!==seq||V.view!=="route")return;
   const r=j.routes[0];V.route={state:"ok",d:r.distance,t:r.duration,geo:r.geometry,steps:r.legs[0].steps};drawRoute();
-  const xs=r.geometry.coordinates;const b=xs.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(xs[0],xs[0]));map.fitBounds(b,{padding:{top:150,bottom:300,left:50,right:50},maxZoom:16.5})}
+  V.free=false;fit()}
  catch(e){if(n!==seq||V.view!=="route")return;V.route={state:"err"}}render()}
 function drawRoute(){if(!map||V.route?.state!=="ok")return;try{if(map.getSource("rt"))return;
  map.addSource("rt",{type:"geojson",data:V.route.geo});const lay={"line-cap":"round","line-join":"round"};
  map.addLayer({id:"rt0",type:"line",source:"rt",layout:lay,paint:{"line-color":"#fff","line-width":10}});map.addLayer({id:"rt1",type:"line",source:"rt",layout:lay,paint:{"line-color":"#2355d6","line-width":6}})}catch(e){}}
-function clearRoute(){if(!map)return;try{for(const i of["rt0","rt1"])if(map.getLayer(i))map.removeLayer(i);if(map.getSource("rt"))map.removeSource("rt")}catch(e){}}
+function clearRoute(){stopSim();V.free=false;V.head=0;if(!map)return;if(map.getBearing()||map.getPitch())map.jumpTo({bearing:0,pitch:0});try{for(const i of["rt0","rt1"])if(map.getLayer(i))map.removeLayer(i);if(map.getSource("rt"))map.removeSource("rt")}catch(e){}}
+/* Роҳпаймоӣ: пинҳоншавии тугмаҳо, пайгирӣ ва тамошои роҳ */
+let hideT=null,sim=null;
+const HIDE=2000,clean=()=>$("#app").classList.contains("clean");
+const navReady=()=>V.view==="route"&&!!map&&V.route?.state==="ok"&&!V.steps&&!$(".modal");
+function scheduleHide(){clearTimeout(hideT);if(!navReady())return;hideT=setTimeout(()=>{if(!navReady())return;$("#app").classList.add("clean");if(!sim&&V.gps&&V.me&&!V.free)camera(V.me,V.head,1200)},HIDE)}
+function wake(){$("#app").classList.remove("clean");scheduleHide()}
+function navSync(){if(!navReady()){clearTimeout(hideT);$("#app").classList.remove("clean")}else if(!clean())scheduleHide()}
+function camera(p,head,ms=0){if(!map)return;const o={center:[p.lon,p.lat],zoom:16.8,bearing:head||0,pitch:45};if(ms)map.easeTo({...o,duration:ms});else map.jumpTo(o)}
+function watchTouch(){const el=$("#map");let a=null;el.addEventListener("pointerdown",e=>{a=[e.clientX,e.clientY];V.hold=true},true);
+ addEventListener("pointermove",e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])>12&&V.view==="route")V.free=true},true);
+ const up=()=>{a=null;V.hold=false};addEventListener("pointerup",up,true);addEventListener("pointercancel",up,true);el.addEventListener("wheel",()=>{if(V.view==="route")V.free=true},true)}
+const pt=c=>({lon:c[0],lat:c[1]});
+const bearing=(a,b)=>Math.atan2((b[0]-a[0])*.782,b[1]-a[1])*180/Math.PI;
+function nearest(xs,p){let n=0,m=1e12;xs.forEach((c,i)=>{const d=dist(p,pt(c));if(d<m){m=d;n=i}});return[n,m]}
+function along(xs){const a=[0];for(let i=1;i<xs.length;i++)a.push(a[i-1]+dist(pt(xs[i-1]),pt(xs[i])));return a}
+/* масофаи боқимонда ва гардиши навбатӣ */
+function progress(p,at){const r=V.route;if(r?.state!=="ok")return;const xs=r.geo.coordinates;let i=at;
+ if(i===undefined){const[n,off]=nearest(xs,p);if(off>150)return;i=n}
+ const a=along(xs),next=xs[Math.min(xs.length-1,i+1)];if(next!==xs[i])V.head=bearing(xs[i],next);
+ const left=i>=xs.length-1?0:dist(p,pt(next))+a[a.length-1]-a[i+1],k=a[a.length-1]?left/a[a.length-1]:0;
+ let st=r.steps[r.steps.length-1],gap=left;
+ for(const s of r.steps.slice(1)){const l=s.maneuver.location;if(!l)continue;const[j]=nearest(xs,pt(l));if(j>i){st=s;gap=dist(p,pt(next))+a[j]-a[i+1];break}}
+ r.now={top:`${fd(r.d*k)} · ${Math.max(left>15?1:0,Math.round(r.t*k/60))} ${T("min")}`,st:st.maneuver.location?stepText({...st,distance:Math.max(0,gap)}):stepText(st)};
+ const d=$(".island .d"),t=$(".island .st");if(d)d.textContent=r.now.top;if(t)t.textContent=r.now.st;
+ try{map.getSource("rt")?.setData({type:"LineString",coordinates:[[p.lon,p.lat],...xs.slice(Math.min(xs.length-1,i+1))]})}catch(e){}}
+function startSim(){const r=V.route;if(!map||r?.state!=="ok")return;stopSim();const xs=r.geo.coordinates,a=along(xs),len=a[a.length-1];if(!len)return;
+ const el=document.createElement("div");el.className="me go";const mk=new maplibregl.Marker({element:el}).setLngLat(xs[0]).addTo(map);
+ const dur=Math.max(14000,Math.min(60000,len*22));let t0=null,head=bearing(xs[0],xs[1]),last=0;V.free=false;
+ sim={mk,raf:0};if(meMark)meMark.style.visibility="hidden";render();
+ const tick=t=>{if(!sim)return;t0??=t;const k=Math.min(1,(t-t0)/dur),s=k*len;let i=0;while(i<xs.length-2&&a[i+1]<s)i++;
+  const f=a[i+1]>a[i]?(s-a[i])/(a[i+1]-a[i]):0,p={lon:xs[i][0]+(xs[i+1][0]-xs[i][0])*f,lat:xs[i][1]+(xs[i+1][1]-xs[i][1])*f};
+  mk.setLngLat([p.lon,p.lat]);let dh=((bearing(xs[i],xs[i+1])-head+540)%360)-180;head+=dh*.07;
+  if(!V.free&&!V.hold)camera(p,head);
+  if(t-last>250||k===1){last=t;progress(p,i)}
+  if(k<1)sim.raf=requestAnimationFrame(tick);else{stopSim();wake();render();toast(T("near_arr"))}};
+ sim.raf=requestAnimationFrame(tick);$("#app").classList.remove("clean");scheduleHide()}
+function stopSim(){if(!sim)return;cancelAnimationFrame(sim.raf);sim.mk.remove();sim=null;if(meMark)meMark.style.visibility="";if(V.route?.state==="ok"){V.route.now=null;try{map.getSource("rt")?.setData(V.route.geo)}catch(e){}}}
+function recenter(){V.free=false;if(!sim){if(V.gps&&V.me)camera(V.me,V.head,800);else fit()}wake()}
+function fit(){const xs=V.route?.geo?.coordinates;if(!map||!xs)return;const b=xs.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(xs[0],xs[0]));map.fitBounds(b,{padding:{top:150,bottom:330,left:50,right:50},maxZoom:16.5,bearing:0,pitch:0})}
+function layersSheet(){$(".modal")?.remove();const d=document.createElement("div");d.className="modal";
+ d.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="${T("mt")}"><h2>${T("mt")}</h2><div class="types">${["std","sat","nat"].map(k=>`<button class="type ${D.map===k?"on":""}" data-a="maptype" data-v="${k}"><i class="sw ${k}"></i><span>${T("m_"+k)}</span></button>`).join("")}</div><button class="btn" data-x>${T("close")}</button></div>`;
+ $("#app").appendChild(d);const shut=()=>{d.remove();navSync()};d.onclick=e=>{if(e.target===d||e.target.closest("[data-x]"))shut()};navSync()}
 function stepText(s){const m=s.maneuver,ru=D.lang==="ru",d=m.modifier||"";let a;
  if(m.type==="depart")a=ru?"Начните движение":"Ҳаракатро сар кунед";else if(m.type==="arrive")a=ru?"Вы прибыли":"Ба манзил расидед";
  else if(m.type.includes("roundabout")||m.type==="rotary")a=ru?`Круговое движение${m.exit?", съезд "+m.exit:""}`:`Роҳи давр${m.exit?", баромади "+m.exit:""}`;
  else if(d==="uturn")a=ru?"Развернитесь":"Ба қафо гардед";else if(d.includes("left"))a=d.includes("slight")?(ru?"Держитесь левее":"Каме ба чап"):(ru?"Поверните налево":"Ба чап гардед");
  else if(d.includes("right"))a=d.includes("slight")?(ru?"Держитесь правее":"Каме ба рост"):(ru?"Поверните направо":"Ба рост гардед");else a=ru?"Прямо":"Рост равед";
  return a+(s.name?` · ${s.name}`:"")+(s.distance>0?` · ${fd(s.distance)}`:"")}
-function tapMap(lat,lon){if(V.view==="route"&&V.route?.state==="pick"){V.me={lat,lon};showMe();calc()}
+function tapMap(lat,lon){if(V.view==="route"&&V.route?.state==="pick"){V.me={lat,lon};V.gps=false;stopFollow();showMe();calc()}
+ else if(V.view==="route"){if(V.steps){V.steps=false;render()}wake()}
  else if(V.view==="pick"&&!map){V.tmp={lat,lon};render()}
  else if(V.view==="map"&&V.snap!=="peek"){V.snap="peek";setSnap()}}
 
@@ -320,8 +400,8 @@ function shopHTML(s){const rv=D.rev[s.id]||[];let tab="";
 function routeHTML(s){const r=V.route;let top="",body="";
  if(!map){top=V.me?`${T("straight")}: ${fd(dist(V.me,s))}`:esc(adr(s));body=`<p class="muted">${T("extroute")}</p>`}
  else if(!r||r.state==="loading")top=T("loading");else if(r.state==="pick")top=T("from");else if(r.state==="err"){top=T("noroute");body=`<button class="btn" data-a="retry">${T("retry")}</button>`}
- else{const nx=r.steps[1]||r.steps[0];top=`${fd(r.d)} · ${Math.max(1,Math.round(r.t/60))} ${T("min")}`;body=`<button class="btn" data-a="steps">${T(V.steps?"hidesteps":"steps")}</button>${V.steps?"<div>"+r.steps.map(x=>`<div class="line">${esc(stepText(x))}</div>`).join("")+"</div>":""}`;top+=`<p class="st">${esc(stepText(nx))}</p>`}
- return`<div class="island"><b>${esc(s.name)}</b><p>${top}</p></div><div class="dock"><div class="opts">${["car","walk"].map(m=>`<button class="opt ${V.mode===m?"on":""}" data-a="mode" data-v="${m}">${T(m)}</button>`).join("")}</div>${body}${ext(s)}<div class="two"><button class="btn" data-a="shop" data-id="${esc(s.id)}">${T("cancel")}</button><button class="btn pri" data-a="rate">${T("arrived")}</button></div></div>`}
+ else{const nx=r.steps[1]||r.steps[0];top=`<span class="d">${r.now?.top||`${fd(r.d)} · ${Math.max(1,Math.round(r.t/60))} ${T("min")}`}</span>`;body=`<div class="two"><button class="btn gold" data-a="sim">${I("nav")}${T(sim?"stop":"play")}</button><button class="btn" data-a="recenter">${I("loc")}${T("mine_c")}</button></div><button class="btn" data-a="steps">${T(V.steps?"hidesteps":"steps")}</button>${V.steps?"<div>"+r.steps.map(x=>`<div class="line">${esc(stepText(x))}</div>`).join("")+"</div>":""}`;top+=`<p class="st">${esc(r.now?.st||stepText(nx))}</p>`}
+ return`<div class="island"><b>${esc(s.name)}</b><p>${top}</p></div>${map?`<div class="fab navfab"><button data-a="layers" aria-label="${T("mt")}">${I("layers")}</button></div>`:""}<div class="dock"><div class="opts">${["car","walk"].map(m=>`<button class="opt ${V.mode===m?"on":""}" data-a="mode" data-v="${m}">${T(m)}</button>`).join("")}</div>${body}${ext(s)}<div class="two"><button class="btn" data-a="shop" data-id="${esc(s.id)}">${T("cancel")}</button><button class="btn pri" data-a="rate">${T("arrived")}</button></div></div>`}
 function rateHTML(s){const q=[["q1",["yes","mid","no"]],["q2",["cheap","fair","dear"]],["q3",["zero","little","long"]],["q4",["yes","maybe","no"]]];
  return`<div class="page" style="padding-bottom:30px"><div class="row"><div style="flex:1"><h2>${T("how")}</h2><p class="muted">${esc(s.name)}</p></div><button class="x" style="position:static" data-a="shop" data-id="${esc(s.id)}" aria-label="${T("cancel")}">${I("x")}</button></div>
  <div class="stars">${[1,2,3,4,5].map(n=>`<button class="${n<=(V.rate.stars||0)?"on":""}" data-a="star" data-v="${n}" aria-label="${n}">${I("star","")}</button>`).join("")}</div>
@@ -349,7 +429,7 @@ let last="";
 function render(){const ui=$("#ui"),v=V.view,s=by(V.id),key=v+(V.id||"");const keep=$(".page,.body",ui)?.scrollTop||0;const prev=$(".sheet",ui)?.style.transform;
  let h="";
  if(v==="map"){h=`<div class="top"><div class="brand"><div class="t">${I("sc")}<div><b>${T("brand")}</b><small>${T("sub")}</small></div></div><div class="pole"></div></div><div class="row"><div class="search">${I("q")}<input id="q" aria-label="${T("search")}" placeholder="${T("search")}" value="${esc(V.q)}"></div>${langHTML()}</div><div class="chips">${["all","open","near","fav"].map(k=>`<button class="chip ${V.filter===k?"on":""}" data-a="filter" data-v="${k}">${T(k)}</button>`).join("")}</div></div>
-  <div class="fab"><button data-a="locate" aria-label="${T("loc")}">${I("loc")}</button><button data-a="zin" aria-label="+">+</button><button data-a="zout" aria-label="−">−</button></div>
+  <div class="fab">${map?`<button data-a="layers" aria-label="${T("mt")}">${I("layers")}</button>`:""}<button data-a="locate" aria-label="${T("loc")}">${I("loc")}</button><button data-a="zin" aria-label="+">+</button><button data-a="zout" aria-label="−">−</button></div>
   <section class="sheet"><button class="grab" aria-label="${T("list")}"><i></i></button><div class="body">${listHTML()}</div></section>${navHTML("map")}${!map&&plot&&V.snap==="peek"&&!V.noteOff?`<button class="note" data-a="noteoff">${T("offline")} ✕</button>`:""}`}
  else if(v==="shop"&&s)h=`<section class="sheet"><button class="grab" aria-label="↕"><i></i></button><div class="body">${shopHTML(s)}</div></section>`;
  else if(v==="route"&&s)h=routeHTML(s);else if(v==="rate"&&s)h=rateHTML(s);else if(v==="add")h=addHTML();else if(v==="profile")h=profileHTML();else if(v==="settings")h=settingsHTML();
@@ -357,7 +437,8 @@ function render(){const ui=$("#ui"),v=V.view,s=by(V.id),key=v+(V.id||"");const k
  const same=key===last;last=key;ui.innerHTML=h;
  if(same){ui.querySelectorAll(".page,.island,.dock,.top").forEach(e=>e.style.animation="none");const b=$(".page,.body",ui);if(b)b.scrollTop=keep}
  const sh=$(".sheet",ui);if(sh){if(same&&prev){sh.style.transition="none";sh.style.transform=prev;sh.offsetHeight;sh.style.transition=""}else sh.offsetHeight;requestAnimationFrame(setSnap);setTimeout(setSnap,30);drag(sh)}
- document.documentElement.lang=D.lang}
+ document.documentElement.lang=D.lang;navSync();credits()}
+function credits(){requestAnimationFrame(()=>{const d=$(".dock");const b=V.view==="route"&&d?d.offsetHeight+16:V.view==="map"?Math.min(270,$("#app").clientHeight*.36)+4:6;$("#app").style.setProperty("--att",b+"px")})}
 function drag(sh){const g=$(".grab",sh);let y0=null,base=0,d=0;
  g.onpointerdown=e=>{y0=e.clientY;d=0;base=snapY()[V.snap];g.setPointerCapture(e.pointerId);sh.style.transition="none"};
  g.onpointermove=e=>{if(y0===null)return;d=e.clientY-y0;sh.style.transform=`translateY(${Math.max(0,base+d)}px)`};
@@ -368,8 +449,10 @@ function drag(sh){const g=$(".grab",sh);let y0=null,base=0,d=0;
 function shrink(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,760/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.72))};im.onerror=()=>res(null);im.src=u})}
 const phoneOK=p=>/^(\+?992)?\d{9}$/.test(p.replace(/[\s()-]/g,""));
 const A={
+ layers:()=>layersSheet(),maptype:b=>{D.map=b.dataset.v;save();$(".modal")?.remove();if(map)map.setStyle(style(),{diff:false});navSync()},
+ sim:()=>{if(sim){stopSim();render();fit()}else startSim()},recenter:()=>recenter(),
  go:b=>go(b.dataset.v),shop:b=>{stopFollow();clearRoute();V.route=null;openShop(b.dataset.id)},
- lang:b=>{D.lang=b.dataset.v;save();if(map)map.setStyle(style());drawMarkers();render()},
+ lang:b=>{D.lang=b.dataset.v;save();if(map)map.setStyle(style(),{diff:false});drawMarkers();render()},
  filter:b=>{V.filter=b.dataset.v;if(V.filter==="near"&&!V.me)locate(ok=>{if(!ok)toast(T("nogeo"));drawMarkers();render()});if(V.filter!=="all"&&V.snap==="peek")V.snap="mid";drawMarkers();render()},
  locate:()=>locate(ok=>{if(ok)fly(V.me.lat,V.me.lon,15,0);else toast(T("nogeo"))}),
  zin:()=>{if(map)map.zoomIn();else{plot.z=Math.min(9,plot.z*1.4);place()}},zout:()=>{if(map)map.zoomOut();else{plot.z=Math.max(.5,plot.z/1.4);place()}},
@@ -378,7 +461,7 @@ const A={
  copy:b=>{const f=()=>toast(b.dataset.v);try{navigator.clipboard.writeText(b.dataset.v).then(()=>toast(T("copied")),f)}catch(e){f()}},
  tab:b=>{V.tab=b.dataset.v;V.snap="full";render();setSnap()},
  route:()=>{V.near=false;startRoute()},retry:()=>calc(),steps:()=>{V.steps=!V.steps;render()},
- mode:b=>{V.mode=b.dataset.v;if(map&&V.me)calc();else render()},
+ mode:b=>{stopSim();V.mode=b.dataset.v;if(map&&V.me)calc();else render()},
  rate:()=>{stopFollow();clearRoute();V.route=null;V.view="rate";V.rate={};drawMarkers();render()},
  star:b=>{V.rate.stars=+b.dataset.v;render()},ans:b=>{V.rate[b.dataset.k]=b.dataset.v;render()},
  send:()=>{if(!V.rate.stars)return toast(T("needstar"));const{stars,text,...a}=V.rate,id=V.id;(D.rev[id]=D.rev[id]||[]).unshift({stars,text:(text||"").trim(),a,by:D.user?.name||"—",date:new Date().toLocaleDateString("ru-RU")});save();modal(T("thanks"),T("saved"),T("good"),()=>{openShop(id);V.tab="reviews";V.snap="full";render();setSnap()},null,true)},
@@ -391,11 +474,14 @@ const A={
  del:()=>modal(T("del"),T("delq"),T("del"),()=>{D.mine=D.mine.filter(s=>s.id!==V.id);delete D.rev[V.id];D.fav=D.fav.filter(x=>x!==V.id);save();go("map")},T("cancel")),
  signup:()=>{const n=(V.draft.uname||"").trim(),p=(V.draft.uphone||"").trim();if(!n)return toast(T("e_uname"));if(!phoneOK(p))return toast(T("e_phone"));D.user={name:n,phone:p};save();render()},
  logout:()=>{D.user=null;V.draft={photos:[]};save();render()},
- wipe:()=>modal(T("wipe"),T("wipeq"),T("del"),()=>{D={lang:D.lang,user:null,mine:[],rev:{},fav:[]};V.draft={photos:[]};save();go("map")},T("cancel"))};
+ wipe:()=>modal(T("wipe"),T("wipeq"),T("del"),()=>{D={lang:D.lang,map:D.map,user:null,mine:[],rev:{},fav:[]};V.draft={photos:[]};save();go("map")},T("cancel"))};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a]?.(b)});
 document.addEventListener("input",e=>{const t=e.target;if(t.id==="q"){V.q=t.value;if(V.snap==="peek"&&V.q){V.snap="mid";setSnap()}$(".sheet .body").innerHTML=listHTML();drawMarkers()}else if(t.dataset.k)V.draft[t.dataset.k]=t.value;else if(t.dataset.r)V.rate.text=t.value});
 document.addEventListener("change",async e=>{if(!e.target.matches("[data-file]"))return;const a=await Promise.all([...e.target.files].slice(0,4).map(shrink));V.draft.photos=a.filter(Boolean);if(V.view==="add")render()});
 addEventListener("resize",setSnap);
+/* пахши тугмаҳо вақти пинҳоншавиро аз нав сар мекунад */
+document.addEventListener("pointerdown",e=>{if(V.view==="route"&&e.target.closest(".island,.dock,.navfab"))clearTimeout(hideT)},true);
+document.addEventListener("pointerup",e=>{if(V.view==="route"&&e.target.closest(".island,.dock,.navfab"))setTimeout(scheduleHide,0)},true);
 render();initMap();
 </script>
 </body>
