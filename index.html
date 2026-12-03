@@ -118,6 +118,39 @@ label.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13p
 .maplibregl-ctrl-bottom-right{bottom:calc(var(--att,6px) + env(safe-area-inset-bottom));right:auto;left:0;z-index:4;transition:bottom .5s cubic-bezier(.32,.72,0,1)}
 .maplibregl-ctrl-bottom-right .maplibregl-ctrl{float:left;margin:0 0 6px 6px;font-size:10px}
 .clean .maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom)}
+/* интерфейси хурд: харита калон */
+.top{padding:calc(8px + env(safe-area-inset-top)) 10px 0;gap:0}
+.top .row{gap:7px}
+.search{height:44px;padding:0 12px 0 6px;border-width:1px}
+.search .logo{width:32px;height:32px;border-radius:22.5%;flex:none}
+.search input{font-size:16px;text-overflow:ellipsis}
+.search svg.i{width:18px;height:18px;color:var(--muted)}
+.lang{height:44px;padding:3px}.lang button{width:32px;font-size:11px}
+.sheet{border-radius:24px 24px 0 0}
+.grab{height:22px}.grab i{width:38px;height:4px}
+.sheet .chips{flex:none;gap:6px;padding:0 12px 9px}
+.sheet .chip{height:32px;padding:0 12px;font-size:12px;border-width:1px;border-radius:16px}
+.sheet .body{transition:opacity .25s}.sheet.peek .body{opacity:0;pointer-events:none}
+.nav{left:14px;right:14px;bottom:calc(7px + env(safe-area-inset-bottom));padding:4px;gap:3px}
+.nav button{height:42px;font-size:10px;gap:1px}.nav svg.i{width:18px;height:18px}
+.fab:not(.navfab){right:9px;top:auto;bottom:var(--att,150px);gap:7px}
+.fab button{width:40px;height:40px;border-width:1px}
+@media (pointer:coarse){.fab [data-a=zin],.fab [data-a=zout]{display:none}}
+.mk .ic{width:40px;height:40px}.mk .nm{margin-top:3px;font-size:10px;padding:2px 6px}.mk.sel .ic{scale:1.35}#plot .mk{translate:-50% -20px}
+.note{top:calc(62px + env(safe-area-inset-top));right:12px}
+.island{top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;padding:10px 14px;border-radius:22px}
+.island b{font-size:15px}.island .st{margin-top:4px;font-size:13px}
+.navfab{top:calc(116px + env(safe-area-inset-top))}
+.dock{padding:9px;gap:7px;border-radius:22px;left:8px;right:8px;bottom:calc(7px + env(safe-area-inset-bottom))}
+.dock .btn,.dock .opt{min-height:38px;border-radius:13px;font-size:13px;padding-top:0;padding-bottom:0}
+.dock .two,.dock .opts{gap:7px}
+.top,.nav,.fab:not(.navfab){transition:transform .6s var(--sp),opacity .3s}
+.clean .top{transform:translateY(-160%);opacity:0;pointer-events:none}.clean .top>*{pointer-events:none}
+.clean .nav{transform:translateY(180%);opacity:0;pointer-events:none}
+.clean .fab:not(.navfab){transform:translateX(70px);opacity:0;pointer-events:none}
+.clean .sheet{transform:translateY(105%)!important}
+.clean .note{display:none}
+.clean .maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom)}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 .ic{width:54px;height:54px;border:0;box-shadow:0 5px 14px #0006}.ic img{width:100%;height:100%;border-radius:50%;pointer-events:none}.mk .nm{margin-top:4px}#plot .mk{translate:-50% -27px}
 </style>
@@ -302,7 +335,7 @@ function drawMarkers(){if(!map&&!plot)return;for(const m of markers)m.mk?m.mk.re
  const list=V.view==="route"?[by(V.id)].filter(Boolean):visible();
  list.forEach((s,i)=>{const el=document.createElement("button");el.className="mk"+(s.id===V.id?" sel":"");el.setAttribute("aria-label",s.name);el.innerHTML=icon(s)+`<span class="nm">${esc(s.name.replace(/ ?Barbershop ?/,""))||esc(s.name)}</span>`;
   el.firstChild.style.animationDelay=-(i*.37)+"s";el.onclick=e=>{e.stopPropagation();if(V.view==="map")openShop(s.id);else if(V.view==="route")wake()};
-  const m={el,id:s.id,lat:s.lat,lon:s.lon};if(map)m.mk=new maplibregl.Marker({element:el,anchor:"top",offset:[0,-27]}).setLngLat([s.lon,s.lat]).addTo(map);else plot.el.appendChild(el);markers.push(m)});
+  const m={el,id:s.id,lat:s.lat,lon:s.lon};if(map)m.mk=new maplibregl.Marker({element:el,anchor:"top",offset:[0,-20]}).setLngLat([s.lon,s.lat]).addTo(map);else plot.el.appendChild(el);markers.push(m)});
  if(map)far();else place()}
 function fly(lat,lon,z=15.6,up=.22){if(map)map.flyTo({center:[lon,lat],zoom:z,bearing:0,pitch:0,offset:[0,-innerHeight*up],duration:1100});else if(plot){plot.z=Math.max(plot.z,2.6);plot.lat=lat-innerHeight*up/scale();plot.lon=lon;place()}}
 function showMe(){if(!V.me)return;if(!meMark){meMark=document.createElement("div");meMark.className="me";if(map)meMark._m=new maplibregl.Marker({element:meMark}).setLngLat([V.me.lon,V.me.lat]).addTo(map);else{meMark.style.position="absolute";plot.el.appendChild(meMark)}}
@@ -335,7 +368,7 @@ const HIDE=2000,clean=()=>$("#app").classList.contains("clean");
 const navReady=()=>V.view==="route"&&!!map&&V.route?.state==="ok"&&!V.steps&&!$(".modal");
 function scheduleHide(){clearTimeout(hideT);if(!navReady())return;hideT=setTimeout(()=>{if(!navReady())return;$("#app").classList.add("clean");if(!sim&&V.gps&&V.me&&!V.free)camera(V.me,V.head,1200)},HIDE)}
 function wake(){$("#app").classList.remove("clean");scheduleHide()}
-function navSync(){if(!navReady()){clearTimeout(hideT);$("#app").classList.remove("clean")}else if(!clean())scheduleHide()}
+function navSync(){if(V.view==="map")return;if(!navReady()){clearTimeout(hideT);$("#app").classList.remove("clean")}else if(!clean())scheduleHide()}
 function camera(p,head,ms=0){if(!map)return;const o={center:[p.lon,p.lat],zoom:16.8,bearing:head||0,pitch:45};if(ms)map.easeTo({...o,duration:ms});else map.jumpTo(o)}
 function watchTouch(){const el=$("#map");let a=null;el.addEventListener("pointerdown",e=>{a=[e.clientX,e.clientY];V.hold=true},true);
  addEventListener("pointermove",e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])>12&&V.view==="route")V.free=true},true);
@@ -380,7 +413,7 @@ function stepText(s){const m=s.maneuver,ru=D.lang==="ru",d=m.modifier||"";let a;
 function tapMap(lat,lon){if(V.view==="route"&&V.route?.state==="pick"){V.me={lat,lon};V.gps=false;stopFollow();showMe();calc()}
  else if(V.view==="route"){if(V.steps){V.steps=false;render()}wake()}
  else if(V.view==="pick"&&!map){V.tmp={lat,lon};render()}
- else if(V.view==="map"&&V.snap!=="peek"){V.snap="peek";setSnap()}}
+ else if(V.view==="map"){if(V.snap!=="peek"){V.snap="peek";setSnap()}else{$("#app").classList.toggle("clean");document.activeElement?.blur()}}}
 
 /* Интерфейс */
 let toastT;function toast(m){$(".toast")?.remove();const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=m;$("#app").appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),3200)}
@@ -408,8 +441,8 @@ function shopHTML(s){const rv=D.rev[s.id]||[];let tab="";
 function routeHTML(s){const r=V.route;let top="",body="";
  if(!map){top=V.me?`${T("straight")}: ${fd(dist(V.me,s))}`:esc(adr(s));body=`<p class="muted">${T("extroute")}</p>`}
  else if(!r||r.state==="loading")top=T("loading");else if(r.state==="pick")top=T("from");else if(r.state==="err"){top=T("noroute");body=`<button class="btn" data-a="retry">${T("retry")}</button>`}
- else{const nx=r.steps[1]||r.steps[0];top=`<span class="d">${r.now?.top||`${fd(r.d)} · ${Math.max(1,Math.round(r.t/60))} ${T("min")}`}</span>`;body=`<div class="two"><button class="btn gold" data-a="sim">${I("nav")}${T(sim?"stop":"play")}</button><button class="btn" data-a="recenter">${I("loc")}${T("mine_c")}</button></div><button class="btn" data-a="steps">${T(V.steps?"hidesteps":"steps")}</button>${V.steps?"<div>"+r.steps.map(x=>`<div class="line">${esc(stepText(x))}</div>`).join("")+"</div>":""}`;top+=`<p class="st">${esc(r.now?.st||stepText(nx))}</p>`}
- return`<div class="island"><b>${esc(s.name)}</b><p>${top}</p></div>${map?`<div class="fab navfab"><button data-a="layers" aria-label="${T("mt")}">${I("layers")}</button></div>`:""}<div class="dock"><div class="opts">${["car","walk"].map(m=>`<button class="opt ${V.mode===m?"on":""}" data-a="mode" data-v="${m}">${T(m)}</button>`).join("")}</div>${body}${ext(s)}<div class="two"><button class="btn" data-a="shop" data-id="${esc(s.id)}">${T("cancel")}</button><button class="btn pri" data-a="rate">${T("arrived")}</button></div></div>`}
+ else{const nx=r.steps[1]||r.steps[0];top=`<span class="d">${r.now?.top||`${fd(r.d)} · ${Math.max(1,Math.round(r.t/60))} ${T("min")}`}</span>`;body=`<div class="two"><button class="btn gold" data-a="sim">${I("nav")}${T(sim?"stop":"play")}</button><button class="btn" data-a="steps">${T(V.steps?"hidesteps":"steps")}</button></div>${V.steps?"<div>"+r.steps.map(x=>`<div class="line">${esc(stepText(x))}</div>`).join("")+"</div>":""}`;top+=`<p class="st">${esc(r.now?.st||stepText(nx))}</p>`}
+ return`<div class="island"><b>${esc(s.name)}</b><p>${top}</p></div>${map?`<div class="fab navfab"><button data-a="layers" aria-label="${T("mt")}">${I("layers")}</button>${r?.state==="ok"?`<button data-a="recenter" aria-label="${T("mine_c")}">${I("loc")}</button>`:""}</div>`:""}<div class="dock"><div class="opts">${["car","walk"].map(m=>`<button class="opt ${V.mode===m?"on":""}" data-a="mode" data-v="${m}">${T(m)}</button>`).join("")}</div>${body}${r?.state==="ok"&&map&&!V.steps?"":ext(s)}<div class="two"><button class="btn" data-a="shop" data-id="${esc(s.id)}">${T("cancel")}</button><button class="btn pri" data-a="rate">${T("arrived")}</button></div></div>`}
 function rateHTML(s){const q=[["q1",["yes","mid","no"]],["q2",["cheap","fair","dear"]],["q3",["zero","little","long"]],["q4",["yes","maybe","no"]]];
  return`<div class="page" style="padding-bottom:30px"><div class="row"><div style="flex:1"><h2>${T("how")}</h2><p class="muted">${esc(s.name)}</p></div><button class="x" style="position:static" data-a="shop" data-id="${esc(s.id)}" aria-label="${T("cancel")}">${I("x")}</button></div>
  <div class="stars">${[1,2,3,4,5].map(n=>`<button class="${n<=(V.rate.stars||0)?"on":""}" data-a="star" data-v="${n}" aria-label="${n}">${I("star","")}</button>`).join("")}</div>
@@ -435,22 +468,23 @@ const installed=()=>matchMedia("(display-mode: standalone)").matches||navigator.
 const installHTML=()=>installed()?"":`<div class="card"><div class="row"><img src="apple-touch-icon.png" alt="" style="width:58px;height:58px;border-radius:22.5%;box-shadow:0 4px 14px #0003"><div><b>${T("inst")}</b><p class="muted">Сартарошхона</p></div></div>${prompt_?`<button class="btn pri" data-a="install">${T("instb")}</button>`:["ios1","ios2","ios3","ios4","and1"].map(k=>`<p class="muted">${T(k)}</p>`).join("")}</div>`;
 const settingsHTML=()=>`<div class="page"><h2>${T("settings")}</h2>${installHTML()}<div class="card"><b>${T("lang")}</b><div class="opts">${[["tg","Тоҷикӣ"],["ru","Русский"]].map(([k,n])=>`<button class="opt ${D.lang===k?"on":""}" data-a="lang" data-v="${k}">${n}</button>`).join("")}</div></div><div class="card"><b>${T("aboutapp")}</b><p class="muted">${T("abouttx")}</p><p class="muted">${T("src")}</p></div><div style="display:flex;margin-top:14px"><button class="btn dng" data-a="wipe">${T("wipe")}</button></div></div>${navHTML("settings")}`;
 let sheetY=null;
-function snapY(){const h=$("#app").clientHeight;return V.view==="map"?{peek:h-Math.min(270,h*.36),mid:h*.48,full:196}:{mid:h*.15,full:0}}
-function setSnap(){const el=$(".sheet");if(!el)return;const y=Math.max(0,snapY()[V.snap]??0);el.style.transform=`translateY(${y}px)`;el.style.borderRadius=y?"":"0";$(".body",el).style.paddingBottom=`${y+(V.view==="map"?110:40)}px`}
+function peekVis(){const n=$(".nav"),c=$(".sheet .chips");return n&&c?$("#app").clientHeight-n.offsetTop+c.offsetTop+c.offsetHeight-2:140}
+function snapY(){const h=$("#app").clientHeight;return V.view==="map"?{peek:h-peekVis(),mid:h*.48,full:($(".top")?.offsetHeight||56)+8}:{mid:h*.15,full:0}}
+function setSnap(){const el=$(".sheet");if(!el)return;el.classList.toggle("peek",V.view==="map"&&V.snap==="peek");const y=Math.max(0,snapY()[V.snap]??0);el.style.transform=`translateY(${y}px)`;el.style.borderRadius=y?"":"0";$(".body",el).style.paddingBottom=`${y+(V.view==="map"?110:40)}px`}
 let last="";
 function render(){const ui=$("#ui"),v=V.view,s=by(V.id),key=v+(V.id||"");const keep=$(".page,.body",ui)?.scrollTop||0;const prev=$(".sheet",ui)?.style.transform;
  let h="";
- if(v==="map"){h=`<div class="top"><div class="brand"><div class="t">${I("sc")}<div><b>${T("brand")}</b><small>${T("sub")}</small></div></div><div class="pole"></div></div><div class="row"><div class="search">${I("q")}<input id="q" aria-label="${T("search")}" placeholder="${T("search")}" value="${esc(V.q)}"></div>${langHTML()}</div><div class="chips">${["all","open","near","fav"].map(k=>`<button class="chip ${V.filter===k?"on":""}" data-a="filter" data-v="${k}">${T(k)}</button>`).join("")}</div></div>
+ if(v==="map"){h=`<div class="top"><div class="row"><div class="search"><img class="logo" src="favicon.png" alt=""><input id="q" aria-label="${T("search")}" placeholder="${T("search")}" value="${esc(V.q)}">${I("q")}</div>${langHTML()}</div></div>
   <div class="fab">${map?`<button data-a="layers" aria-label="${T("mt")}">${I("layers")}</button>`:""}<button data-a="locate" aria-label="${T("loc")}">${I("loc")}</button><button data-a="zin" aria-label="+">+</button><button data-a="zout" aria-label="−">−</button></div>
-  <section class="sheet"><button class="grab" aria-label="${T("list")}"><i></i></button><div class="body">${listHTML()}</div></section>${navHTML("map")}${!map&&plot&&V.snap==="peek"&&!V.noteOff?`<button class="note" data-a="noteoff">${T("offline")} ✕</button>`:""}`}
+  <section class="sheet"><button class="grab" aria-label="${T("list")}"><i></i></button><div class="chips">${["all","open","near","fav"].map(k=>`<button class="chip ${V.filter===k?"on":""}" data-a="filter" data-v="${k}">${T(k)}</button>`).join("")}</div><div class="body">${listHTML()}</div></section>${navHTML("map")}${!map&&plot&&V.snap==="peek"&&!V.noteOff?`<button class="note" data-a="noteoff">${T("offline")} ✕</button>`:""}`}
  else if(v==="shop"&&s)h=`<section class="sheet"><button class="grab" aria-label="↕"><i></i></button><div class="body">${shopHTML(s)}</div></section>`;
  else if(v==="route"&&s)h=routeHTML(s);else if(v==="rate"&&s)h=rateHTML(s);else if(v==="add")h=addHTML();else if(v==="profile")h=profileHTML();else if(v==="settings")h=settingsHTML();
  else if(v==="pick")h=`<div class="island"><b>${T("pick")}</b><p>${T(map?"pickhint":"picktap")}</p>${!map&&V.tmp?`<p class="st">${V.tmp.lat.toFixed(5)}, ${V.tmp.lon.toFixed(5)}</p>`:""}</div>${map?`<div class="pin">${I("pin","")}</div>`:""}<div class="dock"><div class="two"><button class="btn" data-a="go" data-v="add">${T("cancel")}</button><button class="btn pri" data-a="picked">${T("confirm")}</button></div></div>`;
- const same=key===last;last=key;ui.innerHTML=h;
+ const same=key===last;last=key;if(!same)$("#app").classList.remove("clean");ui.innerHTML=h;
  if(same){ui.querySelectorAll(".page,.island,.dock,.top").forEach(e=>e.style.animation="none");const b=$(".page,.body",ui);if(b)b.scrollTop=keep}
  const sh=$(".sheet",ui);if(sh){if(same&&prev){sh.style.transition="none";sh.style.transform=prev;sh.offsetHeight;sh.style.transition=""}else sh.offsetHeight;requestAnimationFrame(setSnap);setTimeout(setSnap,30);drag(sh)}
  document.documentElement.lang=D.lang;navSync();credits()}
-function credits(){requestAnimationFrame(()=>{const d=$(".dock");const b=V.view==="route"&&d?d.offsetHeight+16:V.view==="map"?Math.min(270,$("#app").clientHeight*.36)+4:6;$("#app").style.setProperty("--att",b+"px")})}
+function credits(){requestAnimationFrame(()=>{const d=$(".dock");const b=V.view==="route"&&d?d.offsetHeight+16:V.view==="map"?peekVis()+6:6;$("#app").style.setProperty("--att",b+"px")})}
 function drag(sh){const g=$(".grab",sh);let y0=null,base=0,d=0;
  g.onpointerdown=e=>{y0=e.clientY;d=0;base=snapY()[V.snap];g.setPointerCapture(e.pointerId);sh.style.transition="none"};
  g.onpointermove=e=>{if(y0===null)return;d=e.clientY-y0;sh.style.transform=`translateY(${Math.max(0,base+d)}px)`};
